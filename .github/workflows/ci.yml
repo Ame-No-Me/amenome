@@ -1,0 +1,16 @@
+name: ci
+on:
+  pull_request:
+  push:
+    branches: [main]
+jobs:
+  secret-scan:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+        with:
+          fetch-depth: 0
+      # plain gitleaks image: the gitleaks GitHub Action needs a paid/registered license on org repos
+      - uses: docker://zricethezav/gitleaks:latest
+        with:
+          args: git --redact --verbose .
