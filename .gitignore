@@ -4,6 +4,8 @@
 !.env.example
 *.pem
 .aws/
+*accessKeys*.csv
+*credentials*.csv
 
 # python
 __pycache__/
