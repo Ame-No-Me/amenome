@@ -1,0 +1,25 @@
+[project]
+name = "amenome-seed-data"
+version = "0.1.0"
+description = "Fake, messy real-estate source data for the Ame No Me S3 landing zone"
+readme = "README.md"
+requires-python = ">=3.10"
+dependencies = [
+    "boto3>=1.36",
+    "faker>=30",
+    "openpyxl>=3.1",
+]
+
+[dependency-groups]
+test = [
+    "pytest>=8",
+    "moto[s3]>=5.0",
+    "duckdb>=1.1",
+]
+
+[tool.uv]
+package = false
+
+[tool.pytest.ini_options]
+pythonpath = ["."]
+testpaths = ["tests"]
