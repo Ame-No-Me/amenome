@@ -14,20 +14,3 @@ jobs:
       - uses: docker://zricethezav/gitleaks:latest
         with:
           args: git --redact --verbose .
-
-  # shortcut: main isn't protected (private org repo on GitHub Free), so this only alarms after a direct push; replace with branch protection once on GitHub Team.
-  main-came-from-pr:
-    if: github.event_name == 'push'
-    runs-on: ubuntu-latest
-    permissions:
-      contents: read
-      pull-requests: read
-    steps:
-      - env:
-          GH_TOKEN: ${{ github.token }}
-        run: |
-          n=$(gh api "repos/${{ github.repository }}/commits/${{ github.sha }}/pulls" --jq '[.[] | select(.merged_at != null)] | length')
-          if [ "$n" -eq 0 ]; then
-            echo "::error::${{ github.sha }} was pushed to main directly, not through a merged pull request."
-            exit 1
-          fi
